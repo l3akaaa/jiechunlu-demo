@@ -1,0 +1,27 @@
+/* 存档簿 */
+#save-book{width:min(46em,94vw);height:min(30em,92dvh);max-width:none;max-height:none;padding:0;border:1px solid var(--ink);color:var(--ink);background:var(--sheet);font-family:var(--kai);font-size:clamp(15px,2.5vh,28px)}
+#save-book::backdrop{background:#0d121480}
+#save-book article{height:100%;display:grid;grid-template-rows:auto 1fr}
+#save-book header{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding-left:1.4em}
+#save-book h1{position:static;clip-path:none;width:auto;height:auto;margin:.45em 0;font-size:1.4em;letter-spacing:.2em}
+#save-book .pk-close{padding:0 1.1em;font-size:1.05em}
+#save-book section{overflow:auto;padding:.7em 1.4em 1.2em}
+#save-book h2{font-size:1em;font-weight:normal;color:var(--ink-2);margin:.6em 0 .4em;letter-spacing:.1em}
+#save-book h2 small{margin-left:1em;font-size:.8em;letter-spacing:0}
+#save-book ul{margin:0;padding:0;list-style:none;display:grid;gap:.45em}
+#save-book li{display:grid;grid-template-columns:6.4em minmax(0,1fr) auto;align-items:center;gap:1em;border:1px solid var(--hair);background:var(--paper);padding:.35em .8em .35em .35em}
+#save-book li>i{height:3.4em;background:var(--hair) center/cover;image-rendering:pixelated}
+#save-book .sv-none>i{opacity:.4}
+#save-book li b{display:flex;gap:.8em;font-size:1.1em;white-space:nowrap}
+#save-book li em{font-style:normal;color:var(--red)}
+#save-book li small{display:flex;gap:1em;color:var(--ink-2);font-size:.86em;margin-top:.15em}
+#save-book li small span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#save-book time{font-family:var(--song);flex:none}
+#save-book .sv-none b{color:var(--ink-2);font-weight:normal}
+#save-book li p{margin:0;display:flex;gap:.5em}
+#save-book li button{border:1px solid var(--line);padding:.35em .9em;white-space:nowrap}
+#save-book li .sv-get{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#save-book li .sv-del{border-color:transparent;color:var(--ink-2);padding-inline:.4em}
+#save-book li button:hover,#save-book li .sv-sure{background:var(--red);border-color:var(--red);color:#fff8ea}
+#save-book header button:hover{color:var(--red)}
+html.lit #save-book{filter:brightness(var(--bright))}

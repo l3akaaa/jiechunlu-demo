@@ -1,0 +1,23 @@
+/* 只在英文版生效的排版：字母比汉字宽，字距收掉，窄处放小 */
+/* 楷体里的英文字母是等宽的，像代码。换成带书卷气的衬线体，两种电脑都自带 */
+html[lang=en]{--kai:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--song:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+html[lang=en] :is(h1,h2,h3,b,strong,button,nav){letter-spacing:0}
+html[lang=en] .cb-s{width:auto;padding:0 .35em;font-size:.72em;height:1.6em}
+html[lang=en] .saga-book nav button{padding-inline:.42em;font-size:.86em}
+html[lang=en] .menu .chapter{letter-spacing:0;font-size:.86em}
+html[lang=en] .jh nav button{white-space:normal;font-size:15px}
+html[lang=en] .newgame h1{letter-spacing:.04em;text-indent:0}
+html[lang=en] .ng-heroes em{font-size:.95em}
+html[lang=en] .cb-more{font-size:.8em;width:21em}
+html[lang=en] .cb-burst strong{letter-spacing:0;font-size:1em}
+html[lang=en] .cb-acts strong{font-size:.8em;white-space:normal;line-height:1.1;height:2.2em}
+html[lang=en] .cb-acts small{font-size:.68em;white-space:normal;line-height:1.1}
+
+.cb-rack>p span+span{margin-left:.45em}
+/* 设置：四个页签排一行，英文字母多，收掉字距才放得下 */
+html[lang=en] #settings article{grid-template-columns:minmax(0,1fr)}
+html[lang=en] #settings h1{letter-spacing:.04em}
+html[lang=en] #settings nav button{padding-inline:.8em;letter-spacing:0;text-indent:0}
+html[lang=en] .st-picks button{letter-spacing:0}
+html[lang=en] .menu .chapter span{letter-spacing:0}
+@media(max-height:480px){html[lang=en] .menu .chapter span{display:block}}

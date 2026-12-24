@@ -1,0 +1,86 @@
+/* 天下舆图：旧纸、墨线，朱色只点在去处与自己身上。 */
+.at-status{display:flex;flex-wrap:wrap;gap:.2em 1.6em;color:#5d4c34;font-size:.95em;margin-bottom:.6em}
+.at-status b{color:#80291d}
+.at-warn{color:#4c6469;border-bottom:1px solid #4c646988}
+.at-scroll{overflow-x:auto;border:1px solid #9c8259;scrollbar-width:thin}
+.at-map{position:relative;container-type:inline-size;background:#e9dcc0}
+.at-sheet{display:block;width:100%;height:auto;fill:#2b3431;stroke:none}
+.at-line{fill:none;stroke:#2b3431;stroke-linejoin:round;stroke-linecap:round}
+.at-wall{fill:#efe5ce;stroke:#2b3431;stroke-width:.8}
+.at-sail{fill:#e6d8b8;stroke:#2b3431;stroke-width:.7}
+.at-road{fill:none;stroke:#6b4f35;stroke-width:1.3;stroke-dasharray:.1 4.2;stroke-linecap:round}
+.at-fold path{fill:none;stroke:#7c643f;stroke-width:1;opacity:.13}
+.at-title{fill:#efe4ca}
+.at-sheet text{font-family:KaiTi,JCLKai,STKaiti,"Kaiti SC",serif}
+.at-name{font-size:17px;text-anchor:middle}
+.at-seal rect{fill:#a33a27}
+.at-seal text{font-size:9px;text-anchor:middle;fill:#f3e6cd}
+.at-note text{font-size:13px;fill:#4f5c57;letter-spacing:4px}
+.at-way-under{fill:none;stroke:#efe4ca;stroke-width:5;opacity:.75}
+.at-way{fill:none;stroke:#a33a27;stroke-width:2.2;stroke-dasharray:7 4.5;stroke-linecap:round}
+.at-flag{fill:#5f6f66;stroke:#2b3431;stroke-width:.7}
+.at-flagname{font-size:8.5px;text-anchor:middle;fill:#f3e8cf}
+.at-war path{fill:none;stroke:#2b3431;stroke-width:2;stroke-linecap:round}
+.at-goal{fill:#b03a26}
+.at-side{fill:#efe4ca;stroke:#b03a26;stroke-width:1.8}
+.at-here path{fill:#a33a27;stroke:#f1e6cd;stroke-width:1}
+.at-here text{font-size:10.5px;text-anchor:middle;fill:#f6ead2}
+.rw-paper button.at-pin{position:absolute;transform:translate(-50%,-50%);writing-mode:vertical-rl;white-space:nowrap;padding:.32em .12em;border:1px solid #57513f;background:#f3e9d2;color:#28322f;font-size:max(12px,1.75cqw);line-height:1.15;letter-spacing:.06em}
+.at-pin:before{content:'';position:absolute;inset:-.4em -.9em}
+.rw-paper button.at-pin.at-shut{color:#857a62;border:1px dashed #9a8c6e;background:#e9dec4}
+.rw-paper button.at-pin.at-now{background:#2d3936;color:#f3e8cf;border-color:#2d3936}
+.rw-paper button.at-pin.at-aim{border-color:#a33a27;color:#a33a27;background:#f8f0dd}
+.at-whole{display:grid;grid-template-columns:minmax(0,1fr) 11.5em;gap:1em}
+.at-list{display:grid;gap:.35em;align-content:space-between}
+.rw-paper .at-list button{display:flex;justify-content:space-between;align-items:baseline;padding:.4em .75em;line-height:1.35}
+.at-list b{font-weight:normal}
+.at-list small{font-size:.8em;opacity:.78}
+.at-list i,.at-dot{display:inline-block;width:.45em;height:.45em;border-radius:50%;background:#b03a26;margin-right:.3em;vertical-align:.12em}
+.at-list i.at-soft{background:none;box-shadow:inset 0 0 0 .1em #b03a26}
+.at-split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.3em}
+.at-aside h3{margin-top:0}
+.at-aside h4{margin:.9em 0 .4em;color:#80291d;font-size:1em}
+.at-aside p{margin:.45em 0}
+.rw-paper .at-mark{color:#8a3325}
+.at-modes{display:grid;gap:.35em;margin:.8em 0 .6em}
+.rw-paper .at-modes button{display:grid;grid-template-columns:3em 1fr auto;gap:.6em;text-align:left;align-items:baseline;padding:.35em .7em}
+.at-modes button:disabled{grid-template-columns:3em 1fr;opacity:.62}
+.at-modes button:disabled span{display:none}
+.at-modes small{font-size:.86em}
+.rw-paper .at-modes .at-pick{border-color:#a33a27;box-shadow:inset 3px 0 #a33a27;background:#f8eedb}
+.rw-paper .at-modes .at-pick:hover{color:inherit}
+.at-start button{font-size:1.1em;flex:1}
+.at-legs{font-size:.94em}
+.at-legs em{font-style:normal;color:#8d7a58;border-bottom:1px dotted #8d7a58;margin:0 .25em}
+.rw-paper .at-notes{font-size:.92em;color:#4c6469}
+.rw-paper button.at-chosen{border-color:#a33a27;color:#8a3325}
+.at-self{border:1px solid #2d3936;background:#e8dec7;padding:.36em .97em}
+.rw-entry .at-mark{color:#8a3325}
+.at-top .at-status{margin:0 0 0 auto}
+.at-banner{height:clamp(8em,21cqh,16em);background:#4a5753 center 62%/cover;margin:-1.15em -2em .8em;display:flex;align-items:flex-end}
+.at-banner div{background:#f7eedbf2;color:#23312f;padding:.3em 1.3em .3em 2em;display:flex;gap:1.1em;align-items:baseline}
+.rw-paper .at-banner h3{margin:0;font-size:1.55em}
+.at-top{margin-bottom:.4em}
+.at-intro{font-size:1.06em}
+.at-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:2em}
+.at-cols section{min-width:0}
+.at-deeds>div,.at-person,.at-stall{display:flex;gap:.8em;align-items:center;justify-content:space-between;border-top:1px solid #cbb28d;padding:.45em .1em}
+.at-deeds small,.at-person small,.at-stall small{display:block;color:#7a6748;font-size:.86em}
+.at-deeds b,.at-person b{font-weight:bold;color:#33403c}
+.at-person>span:first-of-type{flex:1;min-width:0}
+.at-person .sg-face{width:2.6em;height:2.6em}
+.at-two{display:flex;gap:.4em;flex:none}
+@media(max-width:960px),(max-height:580px){.at-banner{margin:-1em -1em .8em}.at-banner div{padding-left:1em}}
+.rw-notice+.at-banner{margin-top:0}
+@media(max-aspect-ratio:1/1){
+ .at-scroll .at-map{width:200%}
+ .at-split .at-map{width:100%}
+ .rw-paper button.at-pin{padding:.3em .1em;font-size:12px}
+ .at-split .at-pin:not(.at-now,.at-aim){display:none}
+ .at-list{grid-template-columns:repeat(2,1fr)}
+ .rw-paper .at-list button{padding:.55em .7em}
+ .at-top .at-status{margin:0}
+ .at-whole,.at-split,.at-cols{grid-template-columns:minmax(0,1fr);gap:.4em}
+ .at-banner{height:30vw}
+ .at-banner span{font-size:.85em}
+}

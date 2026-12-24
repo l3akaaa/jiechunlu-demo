@@ -1,0 +1,61 @@
+.saga-book sup{color:var(--red);margin-left:.2em;font-size:.8em}
+.sg-cue{display:flex;gap:1em;align-items:center;justify-content:space-between;border-top:1px solid var(--hair);padding:.7em .25em}
+.sg-cue p{margin:.2em 0 0}
+.sg-cue b{font:bold 1.12em var(--kai)}
+.sg-urgent b{color:var(--red)}
+.sg-face{width:88px;height:88px;object-fit:contain}
+.sg-scene{position:absolute;inset:0;background:var(--bg) center/cover #26312f;image-rendering:pixelated}
+.sg-scene:before,.cb-stage-light{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,#ffe2a042,#ffe2a016 26%,transparent 48%),radial-gradient(ellipse 80% 84% at 50% 46%,transparent 50%,#140d2482)}
+.sg-place{position:absolute;left:3%;top:4%;background:#ebe3d1 url(../assets/paper.png);border:1px solid var(--ink);padding:.3em .8em;font-size:1.25em;letter-spacing:.06em}
+.sg-place span{font-size:.8em;margin-left:1em;color:var(--ink-2)}
+.sg-dialog{position:absolute;left:8%;right:8%;bottom:6%;min-height:27%;display:flex;gap:2em;align-items:center;padding:1.5em 2.4em;background:#ebe3d1 url(../assets/paper.png);color:var(--ink);border:1px solid var(--ink)}
+.sg-big{width:264px;height:264px;flex:none;margin-top:-108px}
+.sg-words{flex:1;min-width:0}
+.sg-words h2{font-size:1.4em;margin:0 0 .4em}
+.sg-words .line{white-space:pre-line;line-height:1.75;font-size:1.15em}
+.sg-choices{display:grid;gap:.45em;margin-top:.9em}
+.sg-choices button{text-align:left;border:1px solid var(--line);padding:.5em .9em}
+.sg-choices button:not(:disabled):hover{background:var(--ink);border-color:var(--ink);color:#fff8ea}
+.sg-choices em{font-style:normal;color:var(--red);margin-right:.8em}
+.sg-choices button:not(:disabled):hover :is(em,small){color:inherit}
+.sg-choices button:disabled{border-style:dashed;color:var(--ink-2);opacity:1}
+.sg-choices small{margin-left:1em;color:var(--ink-2)}
+.sg-foot{display:flex;gap:1.5em;justify-content:flex-end;margin-top:.8em}
+.saga-book nav{overflow-x:auto}
+.saga-book nav button{white-space:nowrap;padding-inline:.6em}
+@media(max-aspect-ratio:1/1){.sg-dialog{left:3%;right:3%;bottom:2%;padding:1em;gap:.8em;align-items:flex-start}.sg-big{width:88px;height:88px;margin-top:0}}
+.sg-scene .sg-big{border:1px solid var(--ink);background:var(--paper-2);object-position:50% 100%}
+.saga-book sup{line-height:0}
+
+@media(max-height:620px) and (orientation:landscape){.sg-big{width:176px;height:176px;margin-top:-50px}}
+/* 序章：整屏的字，和能自己走动的一段 */
+.sg-card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:linear-gradient(#0b0f14d9,#0b0f14d9),var(--bg) center/cover;image-rendering:pixelated;cursor:pointer;color:#efe6d2;padding:0 8%}
+.sg-lines{display:grid;gap:1.1em;font-size:clamp(20px,3.1vmin,34px);line-height:1.7;text-align:center;max-width:26em}
+.sg-lines p{margin:0;animation:sg-rise .9s both}
+.sg-card>small{position:absolute;bottom:6%;color:#cbbf9f;font-size:15px}
+@keyframes sg-rise{from{opacity:0;transform:translateY(12px)}}
+.sg-walk{position:absolute;inset:0;background:#14161a;overflow:hidden}
+.sg-walk canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+.sg-goal{position:absolute;right:3%;top:4%;margin:0;padding:.4em 1em .4em .8em;background:#1b1a1fe0;color:#f6ecd6;font-size:clamp(17px,2.4vmin,24px);border-left:4px solid #d9892f}
+.sg-goal i:before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.6em;vertical-align:-.1em;background:#e5b063;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.sg-hint{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);margin:0;padding:.55em 1.3em;background:#ebe3d1f5;color:#2b241f;font-size:clamp(18px,2.6vmin,26px);border:1px solid #2b241f;white-space:nowrap;pointer-events:none}
+@media(max-aspect-ratio:1/1){.sg-goal{top:11%}.sg-hint{white-space:normal;width:84%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.sg-lines p{animation:none}}
+/* 亲手敲船板、让半步：几个记号，敲一下亮一个 */
+.sg-hands[hidden]{display:none}
+.sg-foot.sg-hands{justify-content:center;align-items:center;gap:1.2em;position:relative}
+.sg-foot button.sg-hand{display:grid;justify-items:center;gap:.5em;padding:.3em 1.4em;font-size:1em;border:0;background:none}
+.sg-hand span{display:flex;gap:16px;align-items:center;height:26px}
+.sg-hand i{width:20px;height:20px;border:2px solid currentColor;border-radius:11px;opacity:.55}
+.sg-hand i.sg-long{width:62px}
+.sg-hand i.sg-hit{background:#e0a23c;border-color:#e0a23c;opacity:1}
+.sg-hand i.sg-now{opacity:1;border-color:#e0a23c;animation:sg-beat 1s ease-in-out infinite}
+.sg-hand b{font-size:clamp(20px,3vmin,30px);letter-spacing:.2em;padding:.15em .9em .15em 1.1em;color:#1b150c;background:#f0b548;animation:sg-beat 1s ease-in-out infinite}
+.sg-hand small{font-size:clamp(15px,2.3vmin,22px)}
+.sg-hands>button:not(.sg-hand){position:absolute;right:0;bottom:.3em}
+@keyframes sg-beat{50%{box-shadow:0 0 0 6px #e0a23c59}}
+.sg-ask{position:absolute;z-index:5;right:3%;top:calc(4% + 3.2em);display:flex;flex-wrap:wrap;gap:.7em;justify-content:flex-end;width:18em;padding:1em 1.2em;background:#ebe3d1 url(../assets/paper.png);color:var(--ink);border:1px solid var(--ink);box-shadow:0 6px 24px #0008;cursor:default}
+.sg-ask p{flex:1 0 100%;margin:0;font-size:1.1em}
+.sg-ask small{display:block;margin-top:.2em;color:var(--ink-2)}
+.sg-ask button{border:1px solid var(--ink);padding:.45em 1.1em}
+.sg-ask button:first-of-type{background:var(--ink);color:#fff8ea}

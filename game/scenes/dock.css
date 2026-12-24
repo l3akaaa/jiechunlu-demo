@@ -1,0 +1,122 @@
+/* 白蘋渡的地图与行走层共用 640 × 360 坐标。窄屏镜头跟随脚底位置。 */
+#scene.ferry{background:#23292a;transition:none}
+.ferry ~ #weather,#scene.valley:not(.zoom) ~ #weather{display:none}
+#scene.valley:not(.zoom):not([class*="season-"]){filter:contrast(1.06)}
+.atlas .pin{
+  border:0;background:#23292aeb;
+  color:var(--paper);font-size:max(14px,1.44cqw);letter-spacing:.09em;padding:.25em .66em;
+  line-height:1.3
+}
+.atlas .pin:hover,.atlas .pin:focus-visible{color:#fff8ea;background:var(--red)}
+.roam .roam-land{filter:contrast(1.08) brightness(1.09)}
+.roam .roam-name:not(.roam-main,.near,:hover,:focus-visible){opacity:0}
+.roam .roam-name{transition:opacity .18s;color:var(--paper)}
+.roam .roam-name.near{color:#fff8ea}
+.roam .roam-item:not(.roam-main){
+  color:var(--paper);
+  font-size:clamp(18px,1.85cqw,32px)
+}
+.roam .roam-exit,.roam .roam-item.roam-main,.roam .roam-action,.roam ~ .roam-map,
+.roam ~ .journal.practice-map,.atlas ~ .atlas-back{
+  background:#ebe3d1 url(../assets/paper.png);border:1px solid var(--ink)
+}
+.roam .roam-exit{background:#23292ad9;color:var(--paper);padding:.35em .7em;border:0}
+.roam .roam-action,.roam .roam-exit.near{background:var(--red);border-color:var(--red);color:#fff8ea}
+.roam .roam-exit:hover,.roam .roam-item.roam-main:hover,.roam ~ .roam-map:hover,
+.roam ~ .journal.practice-map:hover,.atlas ~ .atlas-back:hover{background:var(--red);border-color:var(--red);color:#fff8ea}
+.roam ~ .task,.atlas ~ .task{background:#ebe3d1 url(../assets/paper.png);border:1px solid var(--ink);border-left:3px solid var(--red)}
+.roam ~ .river-clock,.atlas ~ .river-clock{background:#ebe3d1 url(../assets/paper.png)}
+.roam ~ .river-clock:hover,.atlas ~ .river-clock:hover{background:var(--red)}
+@media(min-aspect-ratio:4/3){
+  .roam ~ .river-clock,.atlas ~ .river-clock{font-size:max(14px,1.19cqw);padding:.53em .87em}
+  .roam ~ .river-clock b,.atlas ~ .river-clock b{font-size:max(14px,1.47cqw)}
+  .roam ~ .task,.atlas ~ .task{font-size:max(14px,1.32cqw);padding:.65em 1em}
+}
+.dock-map{position:absolute;inset:0;overflow:hidden;color:var(--paper)}
+.dock-world{position:absolute;top:0;left:0;height:100%;aspect-ratio:16/9;isolation:isolate;--land:url(../assets/scene/stage/dock.png)}
+.dock-world.indoors{--land:url(../assets/scene/stage/wupeng.png)}
+.dock-world::before{
+  content:"";inset:0;position:absolute;z-index:-1;
+  background:var(--land) center/100% 100%;filter:contrast(1.08) brightness(1.09)
+}
+.dock-world.indoors::before{
+  background:var(--land) center/100% 100%
+}
+.dock-world canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.dock-place,.dock-guide,.dock-action,.dock-label,.dock-talk{position:absolute;color:var(--paper)}
+.dock-place{top:3%;left:2.5%;font-size:max(14px,1.7cqw);letter-spacing:.1em;color:var(--ink);background:#ebe3d1 url(../assets/paper.png);border:1px solid var(--ink);padding:.25em .7em;}
+.dock-place small{font-size:.6em;letter-spacing:.1em;padding-left:.8em;margin-left:.5em;border-left:1px solid var(--line);font-weight:normal}
+.dock-label{
+  transform:translate(-50%,-100%);font-size:max(14px,1.26cqw);padding:.35em .48em;letter-spacing:.07em;
+  white-space:nowrap;background:#23292ad9;opacity:0
+}
+.dock-label::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:.5em;background:#23292a;}
+.dock-label.quest,.dock-label.near,.dock-label:hover,.dock-label:focus-visible{opacity:1;color:#fff8ea}
+.dock-label.quest{border-left:.24em solid #b8442f}
+.dock-label[data-door]{opacity:1}
+.dock-action{bottom:4%;right:3%;padding:.46em 1.25em;font-size:max(14px,1.52cqw);letter-spacing:.12em;color:var(--ink);background:#ebe3d1 url(../assets/paper.png);border:1px solid var(--ink)}
+.dock-action::after{content:"  ›";color:inherit}
+.dock-action:hover{color:#fff8ea;background:var(--red);border-color:var(--red)}
+.dock-guide{bottom:5%;left:2.5%;font-size:max(14px,1.25cqw);pointer-events:none;background:#23292ad9;padding:.25em .6em;}
+.dock-guide span+span{display:none}
+.dock-talk{bottom:14%;left:14%;width:72%;font-size:max(14px,1.6cqw);padding:.8em 1.5em;line-height:1.7;color:var(--ink);background:#ebe3d1 url(../assets/paper.png);border:1px solid var(--ink)}
+.dock-talk b{color:var(--red);margin-right:1em}
+.dock-map:not(.roaming) :is(.dock-ui,.dock-markers),
+.dock-map.roaming ~ :is(.dialog,.advance,.choices,.dock-slip){display:none}
+.ferry ~ #view .dialog{
+  left:7%;right:7%;bottom:3.5%;min-height:0;padding:1.35cqw 2.6cqw;gap:2.2cqw;
+  }
+.ferry ~ #view .portrait{width:11cqw}
+.ferry ~ #view .wide{padding:0}
+.ferry ~ #view h2{font-size:max(14px,1.96cqw);margin:0 0 .32cqw}
+.ferry ~ #view h2 small{color:var(--ink-2)}
+.ferry ~ #view .narrator{display:none}
+.ferry ~ #view .line{font-size:max(14px,1.65cqw);line-height:1.65;min-height:0}
+.ferry ~ #view .foot{align-items:center;gap:1.5cqw;padding-top:.22cqw;margin-top:.52cqw;border-top:1px solid var(--hair);color:var(--ink-2);font-size:max(14px,1.28cqw)}
+.ferry ~ #view .next{color:var(--red);font-size:max(14px,1.48cqw)}
+.ferry ~ #view .foot button:hover{color:var(--red)}
+.ferry ~ #view .choices{left:auto;right:6%;width:auto;height:auto;top:31%;gap:1cqw}
+.ferry ~ #view .choices button{min-width:27cqw;padding:1cqw 3cqw}
+.dock-slip{
+  position:absolute;right:16%;top:10%;padding:2.1cqw 2cqw 2.8cqw 3cqw;
+  background:#5f7482;border:1px solid #2c3a44;
+  transform:rotate(2deg);writing-mode:vertical-rl;
+  font:1.65cqw/1.85 var(--kai);letter-spacing:.22cqw;color:#f3ecdc;pointer-events:none
+}
+.dock-slip svg{position:absolute;bottom:1.5cqw;left:1.5cqw;width:3.3cqw;height:3.3cqw;color:#c9d0c4;fill:none}
+@media(max-aspect-ratio:4/3){
+  .dock-place,.dock-action,.ferry ~ #view .line,.ferry ~ #view h2,.dock-talk{font-size:max(14px,2.34cqw)}
+  .dock-guide,.dock-label,.ferry ~ #view .foot,.ferry ~ #view .next,.ferry ~ #view h2 small{font-size:max(14px,2cqw)}
+  .dock-guide span:first-child{display:none}
+  .dock-guide span+span{display:inline}
+  .ferry ~ #view .dialog{left:5%;right:5%}
+  .dock-slip{font-size:max(14px,2.2cqw);right:9%}
+}
+@media(max-aspect-ratio:1/1){
+  #view .atlas .pin{font-size:max(14px,3.05cqw);padding:.36em .56em}
+  #view .atlas .pin:first-child{margin-left:1.6cqw}
+  #view .atlas #walker:has(.fig-face){width:5.4cqw}
+  #view:has(.atlas) .river-clock{max-width:30%;font-size:max(14px,3cqw)}
+  #view:has(.atlas) .river-clock span{font-size:max(14px,3.4cqw);white-space:normal}
+  .dock-world{height:78%;top:5%}
+  .dock-map{background:#23292a}
+  .dock-ui{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .dock-action,.dock-talk{pointer-events:auto}
+  .dock-place{z-index:1}
+  .dock-place{top:2%;left:3%;font-size:4.5cqw}
+  .dock-action{font-size:4.35cqw;bottom:4%;right:5%;padding:.7em 1.3em}
+  .dock-guide{border:0;background:none;bottom:4%;left:4%;font-size:max(14px,3.55cqw);max-width:49%;padding:0;line-height:1.6}
+  .dock-label{font-size:max(14px,3.5cqw);padding:.35em .85em}
+  .dock-talk{left:5%;width:90%;font-size:4.3cqw;bottom:18%;padding:.9em 1em}
+  .ferry ~ #view .dialog{padding:3cqw;left:3%;right:3%;align-items:flex-start}
+  .ferry ~ #view .portrait{width:14cqw;margin-right:1cqw}
+  .ferry ~ #view .line{font-size:min(4.2cqw,3.22cqh)}
+  .ferry ~ #view h2{font-size:4.58cqw}
+  .ferry ~ #view h2 small{font-size:max(14px,3.25cqw)}
+  .ferry ~ #view .foot,.ferry ~ #view .next{font-size:max(14px,3.68cqw);gap:3cqw;margin-top:1cqh}
+  .ferry ~ #view .foot button{padding:1.5cqw 0}
+  .ferry ~ #view .choices{width:90%;top:22%;gap:1.5cqh}
+  .ferry ~ #view .choices button{width:85%;padding:1.35cqh 4cqw}
+  .dock-slip{font-size:min(4cqw,2.9cqh);right:5%;top:12%;padding:4cqw 3cqw 6cqw 7cqw}
+  .dock-slip svg{width:7cqw;height:7cqw;left:2.4cqw;bottom:2.4cqw}
+}

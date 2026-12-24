@@ -1,0 +1,22 @@
+.rc-panel{padding:1em 1.2em;margin:.7em 0 1em;border-block:1px solid var(--hair)}
+.rc-head,.rc-card{display:flex;align-items:center;gap:.8em}
+.rc-head strong{color:var(--ink);font-size:1.16em}
+.rc-head small,.rc-mem small{display:block;color:var(--ink-2);font-size:.94em}
+.rc-seal{display:grid;place-items:center;flex:none;width:2.25em;aspect-ratio:1;border:1px solid var(--ink)}
+span.rc-seal{background:var(--ink);color:var(--paper);font-family:var(--kai)}
+.rc-head .rc-seal{font-size:1.5em}
+.rc-panel .rw-actions,.rc-summary{margin:.6em 0}
+.rc-gifts,.rc-mem{margin-top:.6em}
+.rc-mem{border-top:1px solid var(--hair);padding-top:.6em}
+.rc-mem p{border-left:1px solid var(--line);padding-inline-start:.9em}
+.rc-letter{border-inline-start:2px solid var(--red);color:var(--ink);padding:.7em 1em;background:#dfd5bf80}
+.rw-paper button.rc-card{padding:.6em .8em}
+@media(max-aspect-ratio:1/1){
+ .river-book header span{word-break:keep-all;text-wrap:balance}
+ .rc-panel{padding:.75em .4em}
+ .rc-card{flex-direction:column;align-items:start;gap:.4em}
+ .rc-card .rc-seal{width:2em}
+ .rc-head{gap:.55em}
+ .rc-head .rc-seal{font-size:1.1em}
+ .river-book nav button{white-space:nowrap}
+}

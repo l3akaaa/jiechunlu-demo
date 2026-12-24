@@ -1,0 +1,33 @@
+/* 第一章的结尾页。借标题那幅画，字放在菜单原来的地方 */
+.demo-ver{position:absolute;right:2%;bottom:2.4%;font-size:max(12px,.95cqw);color:#3f4845;letter-spacing:.05em}
+.demo-stuck{line-height:1.7}#demo-sheet .demo-stuck:focus{outline:none}
+.demo-end{position:absolute;left:21%;top:24%;width:27cqw;min-width:17em;text-align:left}
+.demo-end h2{margin:0 0 1.1em;font-size:max(18px,2cqw);letter-spacing:.08em;white-space:nowrap}
+.demo-end p{margin:0 0 .5em;font-size:max(15px,1.45cqw);line-height:1.6}
+.demo-end nav{display:flex;flex-direction:column;align-items:flex-start;margin-top:2.4cqw}
+.demo-end .demo-log{margin-top:1.4cqw;padding:.3em 0;font-size:max(14px,1.1cqw);color:#544d40}
+.demo-end .demo-log:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+/* 从黑底字卡慢慢亮出画来；没亮之前点不到按钮，免得连点误触 */
+.demo-veil{position:absolute;inset:0;background:#0b0f14;animation:demo-lift 2.2s ease-in both}
+@keyframes demo-lift{0%,15%{opacity:1}99%{opacity:0;visibility:visible}to{opacity:0;visibility:hidden}}
+
+#demo-sheet{width:min(44em,94vw);max-width:none;max-height:94dvh;padding:0;border:1px solid var(--ink);color:var(--ink);background:var(--sheet);font-family:var(--kai);font-size:clamp(16px,2.7vh,30px)}
+#demo-sheet::backdrop{background:#0d121466}
+#demo-sheet article{padding:1.1em 1.6em;display:grid;gap:.8em}
+#demo-sheet h2{margin:0;font-size:1.3em;letter-spacing:.12em}
+#demo-sheet p{margin:0;font-size:.86em;color:var(--ink-2)}
+.demo-ask{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
+.demo-ask label{display:grid;gap:.4em}
+#demo-sheet textarea,.demo-hand{font:inherit;width:100%;color:var(--ink);background:#f6f1e4;border:1px solid var(--line);border-radius:0;padding:.4em .6em;resize:none}
+#demo-sheet fieldset{margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1.6em}
+#demo-sheet legend{float:left;padding:0;margin-right:.6em}
+#demo-sheet fieldset label{display:flex;align-items:center;gap:.45em;padding:.2em 0;cursor:pointer}
+#demo-sheet [type=radio]{width:1.05em;height:1.05em;margin:0;accent-color:var(--red)}
+.demo-hand{height:5.2em;font-size:.8em}
+#demo-sheet footer{display:flex;gap:1em}
+#demo-sheet footer button{padding:.35em 1.4em;border:1px solid var(--line)}
+#demo-sheet footer .st-done{margin-left:auto;background:var(--ink);color:var(--paper);border-color:var(--ink);padding-inline:2em}
+#demo-sheet footer button:hover{background:var(--red);border-color:var(--red);color:#fff8ea}
+#demo-sheet :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-height:480px){.demo-end{top:15%}.demo-end nav{margin-top:12px}.demo-end p{margin-bottom:.2em}
+ #demo-sheet{font-size:15px}#demo-sheet article{padding:.7em 1.4em;gap:.5em}}

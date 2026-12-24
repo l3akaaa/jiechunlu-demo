@@ -1,0 +1,53 @@
+/* 情谊。旧纸底色，细线，不加光晕。 */
+.ht-nav,.ht-filter{display:flex;flex-wrap:wrap;gap:.4em;margin-bottom:.7em}
+.rw-paper .ht-nav button:not(.rw-link){border-width:0 0 2px;background:none;padding:.25em .7em;border-color:#d3bb94}
+.rw-paper .ht-nav button.ht-on:not(.rw-link),.rw-paper .ht-nav button:not(.rw-link):hover{color:#942f20;border-color:#942f20;background:none}
+.rw-paper .ht-filter button:not(.rw-link){padding:.15em .6em;font-size:.94em;display:inline-flex;align-items:center;gap:.4em}
+.rw-paper .ht-filter button.ht-on:not(.rw-link,:hover){background:#e9dabb;border-color:#7a5230}
+.ht-key{width:1.3em;border-top:3px solid #a33a27}
+.ht-k1{border-color:#7a5230}.ht-k2{border-color:#2f5a56}
+.ht-k3{border-top:3px dashed #23312f}.ht-k4{border-top:3px dotted #5a4a48}
+.ht-k5{border-top:1.5px solid #a98b57}.ht-k6{border-top:2px dotted #93a09c}
+.rw-paper .ht-filter button:hover .ht-key{border-color:currentColor}
+.ht-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .9em;margin-bottom:.5em}
+.ht-head b{font-size:1.2em}
+.ht-head span{color:#604e35;flex:1;min-width:11em}
+.ht .ht-map{display:block;width:100%;height:auto;max-height:66vh;stroke:none;border:1px solid #c9b48f;background:#f3ebd955}
+.ht-node{cursor:pointer;outline:none}
+.ht .ht-node text{stroke:none}
+.ht-node rect{fill:#fffaf0;stroke-width:1.3}
+.ht-node text{text-anchor:middle;fill:#23312f;font-family:inherit}
+.ht .ht-node .ht-sub{fill:#6b563a;paint-order:stroke;stroke:#efe7d5;stroke-width:4px;stroke-linejoin:round}
+.ht-mid rect{fill:#23292b;stroke:#23292b}
+.ht-mid text{fill:#fbf1dc}
+.ht-dead rect{fill:#ece3d0;stroke-dasharray:3 3}
+.ht-dead text{fill:#77705f}
+.ht-node:hover rect,.ht-node:focus-visible rect{stroke:#942f20;stroke-width:2.4}
+.ht-turn{display:flex;gap:1em;align-items:center;justify-content:center;margin:.6em 0}
+.ht-list{margin-top:.6em}
+.ht-list div{display:flex;gap:1em;padding:.3em 0;border-top:1px solid #b9955b55}
+.ht-list div>button{min-width:4.5em;text-align:left}
+.ht-list span{color:#604e35}
+.ht-empty{padding:1.6em;border:1px dashed #cbb28d;text-align:center}
+.rw-paper .ht-empty button:not(.rw-link){margin:.2em .3em}
+.ht-debt,.ht-tale{border-top:1px solid #cbb28d;padding:.7em .2em}
+.ht-debt .ht-head{margin:0}
+.rw-paper .ht-debt p{margin:.3em 0;display:flex;gap:.1em .6em;align-items:baseline;flex-wrap:wrap}
+.ht-debt em{font-style:normal;color:#2f5a56}
+.ht-debt .ht-ill{color:#942f20}
+.ht-debt small{color:#7c6a4c}
+.ht-tale{display:flex;gap:1em;align-items:center}
+.ht-tale>div{flex:1;min-width:0}
+.ht-tale small{display:block;color:#6b563a}
+.ht-steps{display:flex;gap:.35em}
+.ht-steps i{width:.55em;height:.55em;border:1px solid #7a5230;transform:rotate(45deg)}
+.ht-steps .ht-done{background:#7a5230}
+.ht-love{border:1px solid #cbb28d;border-left:3px solid #942f20;padding:.7em 1em;margin-bottom:.8em}
+.ht-love .rw-actions span{color:#7c6a4c}
+@media(max-aspect-ratio:1/1){
+ .ht .ht-map{max-height:none}
+ .rw-paper .ht-nav button:not(.rw-link){padding:.4em .55em}
+ .rw-paper .ht-filter button:not(.rw-link){padding:.4em .55em}
+ .ht-tale{gap:.6em}
+ .ht-head span{min-width:0;flex-basis:100%;order:3}
+}

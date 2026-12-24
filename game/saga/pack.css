@@ -1,0 +1,41 @@
+/* 剧情里右上角的三个图标：任务、地图、人物，竖着排在设置下面 */
+#pack{display:none;position:absolute;right:2%;top:calc(3.2% + max(34px,3.1cqw) + 8px);z-index:59;flex-direction:column;gap:6px}
+#overlay:not([hidden]):has(.sg-scene,.sg-walk)~#pack{display:flex}
+#pack button{width:max(34px,3.1cqw);padding:.28em 0 .2em;display:grid;justify-items:center;gap:1px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-size:max(12px,1.02cqw);line-height:1.15}
+#pack svg,#pack-book nav svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#pack svg{width:62%}
+#pack button:hover{background:var(--red);border-color:var(--red);color:#fff8ea}
+#pack-book{width:min(46em,94vw);height:min(27em,92dvh);max-width:none;max-height:none;padding:0;border:1px solid var(--ink);color:var(--ink);background:var(--sheet);font-family:var(--kai);font-size:clamp(16px,2.7vh,30px)}
+#pack-book::backdrop{background:#0d121480}
+#pack-book article{height:100%;display:grid;grid-template-rows:auto 1fr}
+#pack-book header{display:flex;border-bottom:1px solid var(--ink);padding-left:1em}
+#pack-book nav{display:flex;flex:1}
+#pack-book nav button{display:flex;align-items:center;gap:.45em;padding:.6em 1.3em;border-bottom:4px solid transparent}
+#pack-book nav svg{width:1.35em}
+#pack-book nav [aria-selected=true]{border-color:var(--red);color:var(--red);font-weight:bold}
+#pack-book kbd{font:.68em var(--song);color:var(--ink-2);border:1px solid var(--line);padding:0 .35em}
+#pack-book .pk-close{padding:0 1.1em;font-size:1.05em}
+#pack-book button:hover{color:var(--red)}
+#pack-book section{overflow:auto;padding:1em 1.6em 1.3em}
+#pack-book :is(h2,h3){font-size:1em;margin:.2em 0 .5em;color:var(--ink-2);font-weight:normal;letter-spacing:.1em}
+.pk-now{border-left:4px solid #d9892f;padding:.3em 0 .3em 1em;margin-bottom:1.4em}
+.pk-now b{font-size:1.35em}.pk-now p{margin:.35em 0 0}
+.pk-done{margin:0;padding:0;list-style:none;columns:2;color:var(--ink-2)}
+.pk-done li{break-inside:avoid;padding:.22em 0}.pk-done li:before{content:"✓";color:var(--red);margin-right:.6em;font-family:"Segoe UI Symbol","Apple Symbols",sans-serif}
+#pack-book section[data-page=map]{padding:0;overflow:hidden}
+.pk-map{position:relative;height:100%;background:url(../assets/valley.png) center/100% 100%}
+.pk-map span{position:absolute;transform:translate(-50%,-50%);padding:.25em .8em;background:var(--paper);border:1px solid var(--ink);white-space:nowrap}
+.pk-map .pk-here{background:var(--red);color:#fff8ea;border-color:var(--red)}
+.pk-map small{margin-left:.7em;font-size:.78em}
+.pk-hero{display:grid;grid-template-columns:8.6em 1.15fr 1fr;gap:1.5em}
+.pk-hero img{width:100%;align-self:start;border:1px solid var(--line);background:#cfc4a8}
+#pack-book .pk-hero h2{font-size:1.5em;color:var(--ink);margin:0;font-weight:bold}
+.pk-hero h2 small{font-size:.6em;margin-left:.9em;font-weight:normal;color:var(--ink-2)}
+.pk-realm{margin:.2em 0 1em}
+.pk-hero dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35em .9em}
+.pk-hero dd{margin:0;display:grid;grid-template-columns:1fr 1.6em;align-items:center;gap:0 .5em}
+.pk-hero dd i{height:.5em;background:linear-gradient(var(--ink),var(--ink)) 0/var(--v) 100% no-repeat,var(--hair)}
+.pk-hero dd b{font-family:var(--song)}.pk-hero dd small{grid-column:1/-1;font-size:.72em;color:var(--ink-2)}
+.pk-arts{margin:0;padding:0;list-style:none}.pk-arts li{padding:.35em 0 .5em;border-bottom:1px solid var(--hair)}
+.pk-arts p{margin:.1em 0 0;font-size:.8em;color:var(--ink-2);line-height:1.4}
+html.lit #pack-book{filter:brightness(var(--bright))}

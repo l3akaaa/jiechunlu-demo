@@ -1,0 +1,87 @@
+.birth-page { margin:0; background:#ebe3d1 }
+#choose-life { margin:0; padding:0; border:0; width:100%; height:100%; max-width:none; max-height:none; background:#ebe3d1; overflow-y:auto }
+.birthbook h1 { position:static; clip-path:none; width:auto; height:auto; overflow:visible }
+.birthbook, .birthbook * { box-sizing:border-box }
+.birthbook {
+  --ink:#23292a; --ink-2:#544d40; --red:#963324; --paper:#ebe3d1; --line:#8c8169;
+  color:var(--ink); font:17px/1.7 "Songti SC","Noto Serif SC","Source Han Serif SC",SimSun,serif;
+  position:relative; isolation:isolate; width:100%; min-height:100vh; min-height:100svh;
+  display:grid; place-items:center;
+  background:#ebe3d1 url(../assets/paper.png);
+  text-align:left; letter-spacing:.03em;
+}
+.birthbook button {
+  outline-offset:4px; border:none; padding:0; font:inherit; color:inherit;
+  cursor:pointer; background:none; text-align:inherit; letter-spacing:inherit;
+  border-radius:0; box-shadow:none; text-shadow:none; min-height:0;
+  transition:background-color .15s, color .15s;
+}
+.birthbook button:focus-visible { outline:3px solid var(--red) }
+.birthbook h1,.birthbook h2,.birthbook p { margin:0; font:inherit }
+.birthbook h1:focus,.birthbook h2:focus { outline:none }
+.birthbook h1,.birthbook h2,.birthbook .b-script {
+  font-family:KaiTi,JCLKai,STKaiti,"Kaiti SC",serif;
+  font-weight:bold;
+}
+.birthbook h1 {
+  font-size:clamp(30px,5.6vh,57px); letter-spacing:.13em; line-height:1.35;
+}
+.birthbook .b-sheet { width:min(94%,1200px,135vh); text-align:left; padding:24px 0 }
+.birthbook .b-mark { letter-spacing:.14em; color:var(--red); font-size:15px; font-weight:bold; margin-bottom:5px }
+.birthbook .b-intro { color:var(--ink-2); margin:9px 0 22px; font-size:clamp(15px,1.9vh,20px) }
+.birthbook .b-deck { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1.5vw,28px); margin:auto }
+.birthbook .b-foot { margin-top:16px; font-size:15px }
+.birthbook .b-back { color:var(--red); font-size:16px; font-weight:bold; padding:5px 0; margin:0 0 10px }
+.birthbook .b-foot .b-back { margin:0 1.6em 0 0 }
+.birthbook .b-back:hover { text-decoration:underline; text-underline-offset:4px }
+.birthbook .b-reader { width:min(93%,1020px); margin:24px auto }
+.birthbook .b-book { display:grid; grid-template-columns:36% 1fr; border:1px solid var(--ink) }
+/* 三张身世签：上像下字。选择器写两遍，压过 figures.css 里旧的描边与定位 */
+.birthbook.birthbook .b-card { position:relative; overflow:hidden; width:100%; border:1px solid var(--ink); background:#dfd5bf; color:var(--ink); display:flex; flex-direction:column }
+.birthbook.birthbook .b-paint { position:relative; overflow:hidden; border:solid var(--ink); border-width:0 1px 0 0; background:#dfd5bf; color:var(--ink); display:flex; flex-direction:column }
+.birthbook.birthbook.birthbook .b-art { inset:auto }
+.birthbook.birthbook .b-art { display:block; position:relative; overflow:hidden; flex:none; height:clamp(210px,43vh,430px) }
+.birthbook.birthbook .b-art img { position:absolute; inset:5% 0 0; width:100%; height:95%; object-fit:contain; object-position:50% 100%; image-rendering:pixelated }
+.birthbook .b-caption { display:block; padding:.8em 1.1em 1em; border-top:1px solid var(--ink); line-height:1.6; background:#ebe3d1; transition:background-color .15s,color .15s }
+.birthbook .b-caption>* { display:block }
+.birthbook.birthbook .b-label { font-size:clamp(15px,2vh,18px); color:var(--red) }
+.birthbook .b-name { font-size:clamp(28px,4.4vh,42px); line-height:1.3; letter-spacing:.08em; margin:.04em 0 .16em }
+.birthbook .b-tag { font-size:clamp(15px,1.95vh,18px); color:var(--ink-2) }
+.birthbook .b-card:is(:hover,:focus-visible) .b-caption { background:var(--ink); color:var(--paper) }
+.birthbook.birthbook .b-card:is(:hover,:focus-visible) :is(.b-label,.b-tag) { color:#d3c8b0 }
+.birthbook.birthbook .b-paint .b-art { flex:1; height:auto; min-height:300px }
+.birthbook.birthbook blockquote { position:static; margin:0; color:var(--ink); background:#ebe3d1; padding:1.1em 1.3em; border-top:1px solid var(--ink); font:bold 21px/1.65 STKaiti,KaiTi,"Kaiti SC",serif }
+.birthbook .b-text { padding:clamp(25px,3.5vw,54px); display:flex; flex-direction:column; justify-content:center }
+.birthbook h2 { font-size:clamp(34px,4vw,49px); line-height:1.25; letter-spacing:.07em; margin-bottom:15px }
+.birthbook .b-prose { margin-bottom:13px; line-height:1.85 }
+.birthbook .b-rule { border-top:1px solid var(--line); padding-top:13px; font-size:16px; margin-top:6px; margin-bottom:6px }
+.birthbook .b-rule b { color:var(--red); margin-right:12px }
+.birthbook .b-actions { display:grid; gap:10px; margin-top:20px }
+.birthbook .b-action { color:var(--ink); border:1px solid var(--ink); padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:bold }
+.birthbook .b-action::after { content:"›"; line-height:1; font:23px Georgia,serif }
+.birthbook .b-action:first-child { background:var(--ink); color:var(--paper) }
+.birthbook .b-action:hover { background:var(--red); color:#fff8ea; border-color:var(--red) }
+@media (max-width:850px) {
+  .birthbook .b-sheet { width:94% }
+  .birthbook .b-tag { font-size:15px }
+  .birthbook .b-book { grid-template-columns:35% 1fr }
+}
+@media (max-width:680px), (max-height:570px) and (max-width:940px) {
+  .birthbook .b-sheet { width:min(92%,495px) }
+  .birthbook h1 { font-size:clamp(26px,8vw,34px); white-space:nowrap }
+  .birthbook .b-intro span { display:block }
+  .birthbook .b-intro { max-width:24em; margin:9px 0 16px }
+  .birthbook .b-deck { grid-template-columns:1fr }
+  .birthbook.birthbook .b-card { flex-direction:row; min-height:clamp(139px,19svh,190px) }
+  .birthbook.birthbook .b-card .b-art { width:36%; height:auto }
+  .birthbook .b-caption { flex:1; border-top:0; border-left:1px solid var(--ink); padding:.7em .9em; align-self:stretch; display:flex; flex-direction:column; justify-content:center }
+  .birthbook .b-reader { max-width:495px; margin:10px auto 24px }
+  .birthbook .b-book { display:block }
+  .birthbook.birthbook .b-paint { flex-direction:row; border-width:0 0 1px }
+  .birthbook.birthbook .b-paint .b-art { flex:none; width:40%; height:210px; min-height:0 }
+  .birthbook.birthbook blockquote { flex:1; border-top:0; border-left:1px solid var(--ink); font-size:18px; padding:.8em .9em; display:flex; align-items:center }
+  .birthbook .b-text { padding:22px; font-size:16px }
+}
+@media not all {
+  .birthbook button { transition:none }
+}

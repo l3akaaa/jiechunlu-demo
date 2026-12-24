@@ -1,0 +1,93 @@
+#scene.roam-back{background:var(--land) center/cover;filter:brightness(.63) saturate(.65)}
+.roam,.roam-land,.roam-world,.roam-actors,.roam-labels{position:absolute;inset:0;width:100%;height:100%}
+.roam{isolation:isolate;overflow:hidden;background:#273a34;touch-action:none;user-select:none}
+.roam-world{will-change:transform;cursor:crosshair}
+.roam-land{background-size:100% 100%;image-rendering:pixelated}
+.roam-actors{image-rendering:pixelated}
+.roam-labels{pointer-events:none}
+.roam-labels button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.15}
+.roam-labels{z-index:1}
+/* 镜头：上下虚化，四角压暗，左上一束光。晨、昏、夜各有光色。 */
+.roam:before,.roam:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+.roam:before{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask:linear-gradient(#000,transparent 17%,transparent 86%,#000);mask:linear-gradient(#000,transparent 17%,transparent 86%,#000)}
+.roam:after{background:linear-gradient(118deg,#ffe2a03d,#ffe2a014 24%,transparent 46%),radial-gradient(ellipse 78% 82% at 50% 50%,transparent 52%,#140d2475)}
+.roam[data-light=dawn]:after{background:linear-gradient(118deg,#ffd0a04d,#ffc4a01f 40%,transparent 62%),radial-gradient(ellipse 80% 84% at 50% 50%,#c8a0b01f 40%,#1c143078)}
+.roam[data-light=dusk]:after{background:linear-gradient(242deg,#ff9a4a5c,#ff8a4a26 38%,transparent 66%),radial-gradient(ellipse 78% 82% at 50% 50%,#7a3a4a24 40%,#1a0e2c94)}
+.roam[data-light=night]:after{background:radial-gradient(circle 34vmin at var(--px,50%) var(--py,50%),#ffc87830,#ffb45a12 45%,transparent 70%),radial-gradient(circle 62vmin at var(--px,50%) var(--py,50%),transparent 22%,#0a1034b0 100%)}
+.roam-name{font-size:clamp(14px,1.27cqw,28px);color:var(--paper);background:#23292ad9;padding:.2em .5em}
+.roam-name:after{content:"";position:absolute;top:90%;height:8cqw;width:5cqw;left:50%;translate:-50%}
+.roam-labels .roam-exit{z-index:2}
+.roam-labels .roam-main{z-index:1}
+.roam-name.offscreen{background:var(--ink)}
+.roam-name.offscreen:after{display:none}
+.roam-labels i{font-style:normal;color:#e8cf9b;}
+.roam-name.near,.roam-name:hover{color:#fff8ea;background:var(--ink)}
+.roam-action,.roam-map,.atlas-back,.roam-exit,.roam-item.roam-main,.roam~.journal.practice-map{color:var(--ink);background:#ebe3d1 url(../assets/paper.png);border:1px solid var(--ink);padding:.5em .95em;white-space:nowrap;font-size:clamp(14px,1.4cqw,30px)}
+.roam-map,.atlas-back,.roam~.journal.practice-map{position:absolute;bottom:3.5%;right:2%}
+.roam~.journal.practice-map{right:14%}
+.roam~.task{bottom:3.5%;padding:.8em 1.1em;font-size:clamp(14px,1.32cqw,26px);pointer-events:none}
+.roam~.river-clock{font-size:clamp(14px,1.26cqw,26px);padding:.64em 1em}
+.roam-exit,.roam-item.roam-main{padding:.5em .87em;font-size:clamp(14px,1.33cqw,27px)}
+.roam-action{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);background:var(--red);border-color:var(--red);color:#fff8ea;z-index:1;min-width:14cqw;letter-spacing:.07em}
+.roam-action:hover,.roam-map:hover,.atlas-back:hover,.roam-exit:hover,.roam-exit.near,.roam-item:hover,.roam~.journal.practice-map:hover{color:#fff8ea;background:var(--red);border-color:var(--red)}
+.roam kbd,.roam-map kbd{font:normal .84em Georgia,serif;display:inline-block;padding:.08em .28em;border:1px solid currentColor;opacity:.75}
+.roam-item:not(.roam-main){font-size:clamp(20px,2.3cqw,45px);padding:.33em .48em;color:var(--paper);background:#23292ad9;}
+.roam-item:not(.roam-main):hover{background:var(--red);color:#fff8ea}
+.roam-item.found{opacity:.45}
+.roam-talk{position:absolute;bottom:14%;width:min(64%,900px);left:50%;transform:translateX(-50%);padding:1.2em 1.7em;color:var(--ink);z-index:2;background:#ebe3d1 url(../assets/paper.png);border:1px solid var(--ink);font-size:clamp(15px,1.55cqw,31px);line-height:1.65}
+.roam-talk b{display:block;color:var(--ink);font-size:1.12em}
+.roam-talk div{text-align:right}
+.roam-talk button{color:var(--red);border-bottom:1px solid #96332466;padding:.2em .6em;margin-left:1em}
+.roam-talk button:hover{color:#fff8ea}
+.roam:has(.roam-talk:not([hidden])) .roam-labels{visibility:hidden}
+@media(max-width:840px) and (orientation:landscape){
+ .roam~.journal.practice-map{right:18%}
+ .roam~.task{font-size:14px;max-width:55%}
+ .roam~.task b{white-space:nowrap}
+ .roam-action{bottom:17%}
+ .roam-talk{bottom:17%;width:80%}
+}
+@media(max-aspect-ratio:1/1){
+ .roam~.task{font-size:max(14px,3.5cqw);top:auto;bottom:2%;left:3%;width:94%;height:auto;padding:.72em .25em}
+ .roam~.task b{white-space:nowrap}
+ .roam~.river-clock{max-width:30%;font-size:max(14px,3.25cqw)}
+ .roam~.river-clock span{font-size:max(14px,3.4cqw);white-space:normal}
+ .roam~.journal.practice-map,.roam-map{bottom:10%;font-size:max(14px,3.65cqw);right:auto;left:3%}
+ .roam-map{left:auto;right:3%}
+ .roam-map kbd,.roam-action kbd{display:none}
+ .roam-action{bottom:10%;font-size:max(14px,3.65cqw);max-width:49%;padding:.62em .75em}
+ .roam-talk{bottom:18%;width:94%;padding:1em;font-size:4.3cqw}
+ .roam-name{font-size:max(14px,3.7cqw)}
+ .roam-exit,.roam-item.roam-main{font-size:max(14px,3.65cqw)}
+ .atlas-back{bottom:2%;right:3%;font-size:max(14px,3.4cqw)}
+ .roam-name:after{height:12cqh;width:12cqw}
+}
+
+/* 岸上时辰。保留路牌和姓名原有的亮度。 */
+.roam-world:after{content:"";position:absolute;inset:0;pointer-events:none;transition:background-color 1.8s}
+.roam[data-light=dusk] .roam-world:after{background-color:#6e3a2a24}
+.roam[data-light=dawn] .roam-world:after{background-color:#e0d2b81f}
+.roam[data-light=night] .roam-world:after{background-color:#0b1b3b80}
+.roam .roam-labels .roam-name.tracked{opacity:1}
+.roam-name.tracked:before{content:"";display:inline-block;width:.24em;height:.85em;margin-right:.35em;vertical-align:-.06em;background:#c0523b}
+.roam .roam-labels .roam-memory{font-size:clamp(14px,1.34cqw,25px);color:var(--paper);background:#23292ad9}
+.roam-talk div{display:flex;justify-content:flex-end;gap:.5em;flex-wrap:wrap}
+.roam-talk div button{margin:0;padding:.2em .35em;white-space:nowrap}
+.roam-talk [data-social=fair]{color:var(--red)}
+.roam-talk div button:hover{color:#fff8ea;background:var(--red)}
+@media(max-aspect-ratio:1/1){
+ .roam .roam-labels .roam-memory{font-size:max(14px,3.6cqw)}
+ .roam-talk div{font-size:3.75cqw;gap:.45em;margin-top:.45em}
+}
+/* 一直挂着的目标 */
+.quest{position:absolute;left:50%;top:2.6%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:.8em;width:max-content;max-width:46%;padding:.5em .6em .5em 1em;background:#1b1a1fe8;color:#f6ecd6;border-left:4px solid #d9892f;font-size:clamp(15px,1.45cqw,24px);line-height:1.4}
+.quest b{color:#e5b063;flex:none;letter-spacing:.1em}
+.quest-go{flex:none;padding:.35em .9em;background:#b8442f;color:#fff8ea;border:0;font-size:inherit;cursor:pointer}
+.quest-go:hover{background:#d2553c}
+.roam:not([data-trail=""])~.quest{opacity:.86}
+.roam:has(.roam-talk:not([hidden]))~.quest{visibility:hidden}
+.roam-labels .quest-who{color:#ffcf6b!important}
+.atlas .pin-goal{background:#b8442f!important;color:#fff8ea}
+.atlas .pin-goal:after{content:"！";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);color:#d9661f;font-size:1.7em;font-weight:700;line-height:1.1;text-shadow:0 0 4px #fff6e0,0 0 4px #fff6e0}
+@media(max-aspect-ratio:1/1){.quest{top:auto;bottom:21%;max-width:94%;width:94%;font-size:15px;box-sizing:border-box}}
+

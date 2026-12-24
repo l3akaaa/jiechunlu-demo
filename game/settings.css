@@ -1,0 +1,50 @@
+/* 右上角的齿轮：标题页菜单里有「设置」，就不重复放 */
+#gear{position:absolute;right:2%;top:3.2%;z-index:60;width:max(34px,3.1cqw);aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
+#gear svg{width:62%;height:62%}
+#gear:hover{color:#fff8ea;background:var(--red);border-color:var(--red)}
+.title~#gear,#overlay:not([hidden]):has(.jh,.panel,.saga-book)~#gear{display:none}
+#stage{--gear:calc(max(34px,3.1cqw) + .6cqw)}
+#scene:not(.title)~#tools{right:calc(2% + var(--gear))}
+#stage :is(.sg-skip,.sg-goal,.chart-back){right:calc(2% + var(--gear))}
+#stage .cb-top{padding-right:calc(2% + var(--gear))}
+
+html.lit :is(#stage,dialog,.sg-veil){filter:brightness(var(--bright))}
+
+#settings{width:min(38em,94vw);height:min(28.5em,94dvh);max-width:none;max-height:none;padding:0;border:1px solid var(--ink);color:var(--ink);background:var(--sheet);font-family:var(--kai);font-size:clamp(16px,2.9vh,32px)}
+#settings::backdrop{background:#0d121466}
+#settings article{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+#settings header{display:flex;align-items:stretch;gap:2em;padding:0 1.6em;border-bottom:1px solid var(--ink)}
+#settings h1{position:static;clip-path:none;width:auto;height:auto;margin:.55em 0;font-size:1.45em;letter-spacing:.2em}
+#settings nav{display:flex;gap:.4em}
+#settings nav button{padding:0 1.2em;letter-spacing:.2em;text-indent:.2em;border-bottom:4px solid transparent}
+#settings nav [aria-selected=true]{border-color:var(--red);color:var(--red);font-weight:bold}
+#settings section{overflow:auto;padding:1.1em 1.6em;display:flex;flex-direction:column;gap:.5em}
+.st-row{display:grid;grid-template-columns:11em 1fr 2.6em;align-items:center;gap:1em;min-height:3.7em;border-bottom:1px solid var(--hair)}
+#settings small{display:block;font-size:.76em;color:var(--ink-2);letter-spacing:0;font-weight:normal}
+.st-row output{text-align:right;font-family:var(--song)}
+.st-picks{grid-column:2/-1;display:flex;gap:.7em}
+.st-picks button,.st-langs button{border:1px solid var(--line);padding:.45em 1.5em;letter-spacing:.1em}
+.st-langs{display:grid;gap:.7em}.st-langs button{text-align:left;padding:.65em 1.2em}
+#settings [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#settings [aria-pressed=true] small{color:#cfc4ab}
+.st-low{display:flex;align-items:flex-start;gap:1em;margin-top:auto;font-size:.84em;color:var(--ink-2)}.st-low p{flex:1;margin:0;line-height:1.5}
+.st-low button{padding:.1em 0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+#settings .demo-hand{flex:none}
+#settings footer{display:flex;gap:1em;padding:.8em 1.6em;border-top:1px solid var(--hair)}
+#settings footer button{padding:.35em 1.1em;border:1px solid var(--line)}
+#settings footer .st-done{margin-left:auto;background:var(--ink);color:var(--paper);border-color:var(--ink);padding-inline:2em}
+#settings :is(footer,.st-picks,.st-langs) button:hover{background:var(--red);border-color:var(--red);color:#fff8ea}
+#settings button:hover small{color:inherit}
+#settings input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;cursor:pointer}
+#settings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:28px;background:var(--red);border:2px solid var(--paper);outline:1px solid var(--ink)}
+#settings input[type=range]::-moz-range-thumb{width:10px;height:24px;border-radius:0;background:var(--red);border:2px solid var(--paper);outline:1px solid var(--ink)}
+#settings :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+#farewell{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:#0e1112;color:#ece2cc;font-family:var(--kai);text-align:center;animation:bye .9s ease-out}
+#farewell[open]{display:grid;align-content:center;justify-items:center;gap:1.2em}
+#farewell p{margin:0;font-size:clamp(26px,5vh,48px);letter-spacing:.2em;text-indent:.2em}
+#farewell small{font-size:clamp(15px,2.3vh,20px);color:#a99f89}
+#farewell button{margin-top:2em;padding:.5em 1.6em;border:1px solid #a99f8988;font-size:clamp(16px,2.4vh,22px)}
+#farewell button:hover{color:#fff;border-color:#fff}
+@keyframes bye{from{opacity:0}}
+@media(max-height:480px){#settings{font-size:15px}#settings h1{font-size:1.2em;margin:.4em 0}.st-row{min-height:3em}#settings section{padding-block:.5em}#settings footer{padding-block:.45em}}

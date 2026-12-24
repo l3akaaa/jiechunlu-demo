@@ -1,0 +1,102 @@
+.fc-tabs{margin-bottom:1em}
+.fc-seal{display:inline-grid;place-items:center;flex:none;width:1.65em;height:1.65em;font-style:normal;font-weight:normal;line-height:1;background:#f3e7cc;color:#4d4435;border:1px solid #8f7850;margin-right:.35em;vertical-align:middle}
+.fc-big{width:2.2em;height:2.2em;font-size:1.15em;margin:0;background:#3b4a46;border-color:#3b4a46;color:#f5e9d0}
+.fc-huge{width:2.4em;height:2.4em;font-size:1.9em;margin:0;background:#3b4a46;border-color:#3b4a46;color:#f5e9d0}
+.fc-hot .fc-big{background:#94402f;border-color:#94402f}
+.fc-ally{background:#46685d;color:#f7eedb;border-color:#46685d}
+.fc-good{background:#dbe0cc;color:#345248;border-color:#7d9486}
+.fc-even,.fc-cold{background:#efe5cf;color:#6a5b43;border-color:#c4b18b}
+.fc-foe{background:#eed9bd;color:#7a4a2a;border-color:#b88a58}
+.fc-feud{background:#7c5138;color:#f9ecd6;border-color:#7c5138}
+.fc-war{background:#a33a27;color:#fbeed9;border-color:#a33a27}
+.fc-list{border-bottom:1px solid #cbb28d}
+.rw-paper .fc-list button.fc-row{display:grid;grid-template-columns:auto minmax(9em,1.3fr) 1fr 1fr 3.4em;gap:.4em 1em;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid #cbb28d;background:none;padding:.5em .3em}
+.rw-paper .fc-list button.fc-row:hover{background:#e9dcc0;color:inherit}
+.fc-name strong{display:block;font-size:1.12em}
+.fc-name small,.fc-ties small,.fc-stand small{color:#6c5b42}
+.fc-ties{white-space:nowrap}
+.fc-ties em{font-style:normal;color:#7b6a4e;font-size:.85em;margin-right:.5em}
+.fc-ties .fc-seal{margin-right:.25em;font-size:.92em}
+.fc-stand{text-align:right;font-size:1.12em}
+.fc-stand small{display:block;font-size:.72em}
+.fc-neg{color:#98351f}
+section.fc-war{background:#f6e6d0;color:inherit;border:1px solid #c39a75;border-left:3px solid #a33a27;padding:.7em 1em;margin:.6em 0}
+.fc-war p{margin:.4em 0}
+.fc-war h4,.fc-post h4{margin:.8em 0 .4em;color:#80291d}
+.fc-vs{display:flex;flex-wrap:wrap;gap:.2em .8em;align-items:center}
+.fc-vs>b{color:#a33a27}
+.fc-vs small{color:#6c5b42;margin-left:auto}
+.fc-tug{height:6px;background:#6d7d76;margin:.5em 0}
+.fc-tug span{display:block;height:100%;background:#a5583f;border-right:2px solid #fff6e5}
+.fc-map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(15em,1fr);gap:1.6em;align-items:start}
+.fc-map>div>svg{width:100%;height:auto;max-height:62vh;display:block;stroke:none}
+.fc-map h3{margin-top:0}
+.fc-l{stroke-width:2;fill:none}
+.fc-l-ally{stroke:#46685d;stroke-width:5}
+.fc-l-core{stroke:#fbf2df;stroke-width:1.6}
+.fc-l-good{stroke:#7d9a86;stroke-width:1.8}
+.fc-l-foe{stroke:#b98a55;stroke-dasharray:5 4}
+.fc-l-feud{stroke:#7c5138;stroke-width:2.8;stroke-dasharray:9 3}
+.fc-l-war{stroke:#a9321d;stroke-width:5.5}
+.fc-node{cursor:pointer;outline:none}
+.fc-node rect{fill:#3b4a46;stroke:#fbf2df;stroke-width:2}
+.fc-node text{fill:#f7ecd4;text-anchor:middle;font-family:inherit}
+.fc-node .fc-cap{fill:#33413c;font-size:13px;paint-order:stroke;stroke:#fdf5e4;stroke-width:3px}
+.fc-node:hover rect,.fc-node:focus-visible rect{stroke:#a9804a;stroke-width:3}
+.fc-fight rect{fill:#a33a27}
+.fc-on rect{stroke:#8a2f1f;stroke-width:3.5}
+.fc-key{display:flex;flex-wrap:wrap;gap:.2em 1.1em;font-size:.9em;margin:.3em 0}
+.fc-key svg{width:34px;height:8px;margin-right:.4em;vertical-align:middle}
+.rw-paper button.fc-pair{display:flex;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #d3bf9a;padding:.38em .2em}
+.rw-paper button.fc-pair:hover{background:#e9dcc0;color:inherit;border-color:#d3bf9a}
+.fc-pair b{min-width:2.4em;text-align:right;font-weight:normal}
+.fc-tag{font-size:.84em;padding:.05em .55em;border:1px solid;margin-left:auto;white-space:nowrap}
+.fc-two{display:grid;grid-template-columns:1fr 1fr;gap:0 2em}
+.fc-head{display:flex;gap:1.1em;align-items:center}
+.fc-head h3{margin:0}
+.fc-head p{margin:.15em 0}
+.fc-nums{display:grid;grid-template-columns:repeat(5,1fr);margin:.9em 0;border-block:1px solid #cbb28d}
+.fc-nums div{padding:.45em .2em}
+.fc-nums dt{font-size:.85em;color:#6c5b42}
+.fc-nums dd{margin:0;font-size:1.12em}
+.fc-post{border:1px solid #cbb28d;padding:.6em 1em;margin:.8em 0;background:#f8edd6}
+.fc-deeds button small{display:block;font-size:.8em;opacity:.85}
+.rw-paper .fc-deeds button:disabled:hover,.rw-paper .fc-invite button:disabled:hover{background:#fcf3df;color:inherit;border-color:#b69a69}
+.fc-duo{display:flex;align-items:center;gap:1em;font-size:1.25em}
+.fc-duo .fc-tag{margin:0;font-size:.8em}
+.fc-scale{display:flex;align-items:center;gap:1em;margin:2em 0 1em;font-size:.92em;color:#6c5b42}
+.fc-scale>div{flex:1;height:5px;position:relative;background:linear-gradient(90deg,#7c5138 0 17.5%,#b98a55 17.5% 35%,#d6c8a8 35% 65%,#7d9a86 65% 82.5%,#46685d 82.5%)}
+.fc-scale i{position:absolute;top:-5px;width:3px;height:15px;margin-left:-1px;background:#23312f;font-style:normal}
+.fc-scale b{position:absolute;bottom:1.05em;left:50%;transform:translateX(-50%);color:#23312f;font-size:1.15em}
+.fc-invite{display:flex;flex-wrap:wrap;gap:.45em}
+.rw-paper .fc-invite button{padding:.3em .7em .3em .35em}
+.fc-invite small{margin-left:.6em;opacity:.8;font-size:.82em}
+.fc-seats{list-style:none;margin:.8em 0;padding:0}
+.fc-seats li{display:flex;align-items:center;flex-wrap:wrap;gap:.25em .7em;border-top:1px solid #d3bf9a;padding:.4em .2em}
+.fc-seats em{font-style:normal;min-width:2.6em;color:#7b6a4e}
+.fc-seats small{color:#6c5b42;flex:1;min-width:9em}
+.fc-yes{color:#3f6457}
+.fc-no{color:#98351f}
+.fc-terms{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.fc-terms button{text-align:left}
+.fc-terms small{display:block;font-size:.86em;opacity:.88;margin-top:.15em}
+.fc-call{margin-top:1.2em}
+@media(max-aspect-ratio:1/1){
+ .fc-map{grid-template-columns:1fr;gap:.8em}
+ .fc-map>div>svg{max-height:none}
+ .fc-seats li{position:relative;padding-right:4em}
+ .rw-paper .fc-seats li button{position:absolute;right:0;top:.35em;padding:.3em .5em}
+ .fc-seats small{flex-basis:100%;padding-left:.2em}
+ .rw-paper .fc-list button.fc-row{grid-template-columns:auto 1fr 1fr;gap:.25em .7em;padding:.55em .1em}
+ .fc-row .fc-name{grid-column:2/4;padding-right:3em}
+ .fc-row{position:relative}
+ .fc-row .fc-stand{position:absolute;right:.1em;top:.5em}
+ .fc-row>.fc-big{grid-row:1/3;align-self:start}
+ .fc-ties .fc-seal{font-size:.86em;margin-right:.15em}
+ .fc-ties em{margin-right:.3em}
+ .fc-two,.fc-terms{grid-template-columns:1fr}
+ .fc-nums{grid-template-columns:repeat(3,1fr)}
+ .fc-tabs{gap:.35em}
+ .rw-paper .fc-tabs button{padding:.5em .55em}
+ .fc-vs small{margin-left:0;width:100%}
+}

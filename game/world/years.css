@@ -1,0 +1,100 @@
+.atlas{pointer-events:none}
+.atlas button{pointer-events:auto}
+@media(min-aspect-ratio:1001/1000){.atlas{position:absolute;inset:0}}
+.river-clock{z-index:2;display:flex;align-items:center;cursor:pointer;white-space:nowrap;gap:.4em}
+.river-clock b{letter-spacing:.14em}
+.river-clock span{margin:0;border-left:1px solid var(--line);padding-left:.8em}
+.river-clock:after{content:'›';color:var(--red);font:1.3em/.8 Georgia}
+.river-clock:hover,.river-dock button:hover{color:#fff8ea;background:var(--red);border-color:var(--red)}
+.river-clock:hover :is(b,span),.river-clock:hover:after{color:inherit}
+.river-dock{position:absolute;inset:auto 0 4%;display:flex;gap:1cqw;justify-content:center}
+.river-dock button{background:#ebe3d1 url(../assets/paper.png);color:var(--ink);border:1px solid var(--ink);padding:.55em 1.4em;font-size:max(14px,1.45cqw)}
+.river-dock button:nth-child(3){background:var(--ink);color:var(--paper)}
+.river-dock button:nth-child(3):hover{background:var(--red)}
+#scene.season-秋{filter:sepia(.22) saturate(1.05)}
+#scene.season-冬{filter:saturate(.45) brightness(1.12)}
+#scene.season-夏{filter:saturate(1.12)}
+.river-book{position:absolute;inset:5% 11%;display:grid;grid-template-rows:auto auto minmax(0,1fr);background:#ebe3d1 url(../assets/paper.png);color:var(--ink);
+ line-height:1.7;font:clamp(15px,1.3cqw,24px)/1.7 var(--song);border:1px solid var(--ink)}
+.river-book header{display:flex;align-items:center;gap:1.4em;padding:.75em 2em .55em;font-family:var(--kai)}
+.river-book header strong{font-size:1.7em;letter-spacing:.14em}
+.river-book header span{color:var(--ink-2);flex:1}
+.river-book header button{width:2.25em}
+.river-book nav{display:flex;padding:0 1.6em;border-bottom:1px solid var(--ink);font-family:var(--kai)}
+.river-book nav button{flex:1;padding:.55em 0;font-size:1.12em}
+.river-book nav .rw-chosen{box-shadow:inset 0 -3px var(--red);color:var(--ink);font-weight:bold}
+.rw-paper{padding:1.15em 2em 2em;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--line) transparent;scrollbar-width:thin}
+.rw-paper h3{font:bold 1.3em/1.5 var(--kai);letter-spacing:.06em;margin:1.2em 0 .4em;color:var(--ink)}
+.rw-paper h3:first-child{margin-top:0}
+.rw-paper p{margin:.7em 0;color:#453f34}
+.rw-paper summary{cursor:pointer;color:var(--ink-2)}
+.rw-paper button:not(.rw-event,.rw-link){border:1px solid var(--line);background:none;padding:.36em .97em}
+.rw-paper button.rw-primary,.rw-paper button:not(.rw-event,.rw-link):hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.rw-paper button.rw-primary:hover{background:var(--red);border-color:var(--red)}
+.rw-paper button:not(.rw-event,.rw-link):disabled{color:var(--ink-2);background:none;border:1px dashed var(--line);opacity:1}
+.rw-paper button:hover :is(small,sup,em,b,strong){color:inherit}
+.rw-actions{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}
+.rw-link{color:var(--red);font-weight:bold;padding:.18em 0}
+.rw-link:hover{text-decoration:underline}
+.rw-facts,.rw-notice{padding:.6em 1em;border-left:2px solid var(--ink);background:#dfd5bf80}
+.rw-notice{border-color:var(--red);margin:0 0 1em;color:#7d2a1d}
+.rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.6em,1fr));gap:.65em;margin:1em 0}
+.rw-entry{text-align:left}
+.rw-entry strong{font-size:1.15em}
+.rw-entry small{display:block;font-size:.91em;opacity:.86}
+.rw-letter{border-top:1px solid var(--hair);padding:.8em .25em}
+.rw-letter h4{font-size:1.15em;margin:0 0 .25em}
+.rw-event{display:grid;grid-template-columns:12.8em 1fr;text-align:left;width:100%;border-top:1px solid var(--hair);padding:.65em .28em}
+.rw-event time{color:var(--ink-2);font-size:.92em}
+.rw-event b{color:var(--red);margin-right:.8em;font-weight:normal}
+.rw-jump:hover{background:#dfd5bf}
+.rw-jump span:after{content:' ›';color:var(--red)}
+.rw-event+.rw-actions{margin-top:1em}
+.rw-moments{margin-top:.4em;font-size:.92em;color:var(--ink-2)}
+.rw-moments .rw-event{padding:.28em 0}
+.rw-town{display:none}
+.rw-name small{font-size:.86em;color:var(--ink-2);margin-left:.5em;font-weight:normal}
+.rw-index button{font-size:.94em}
+.rw-search{display:flex;gap:.5em;margin-top:.7em}
+.rw-search input{font:inherit;color:inherit;background:none;padding:.3em .75em;border:1px solid var(--line);min-width:0;width:17em}
+.finale{max-height:95%;overflow:auto}
+@media(max-width:960px),(max-height:580px){
+ .river-book{inset:2% 4%}
+ .river-book header{padding:.38em 1em .3em}
+ .river-book nav button{padding:.35em 0}
+ .rw-paper{padding:1em}
+}
+@media(max-aspect-ratio:1/1){
+ .river-clock{max-width:52%;display:block;font-size:max(14px,3cqw);text-align:left}
+ .river-clock span{display:block;border:0;padding:0}
+ .river-clock:after{position:absolute;top:.55em;right:.4em}
+ .river-dock{display:grid;grid-template-columns:repeat(2,1fr);inset:calc(15% + 70cqw) 5% auto;gap:2cqw}
+ .river-dock button{font-size:3.8cqw;padding:.68em .2em}
+ .river-book{inset:1.5%;font-size:clamp(15px,3.85cqw,20px)}
+ .river-book header{padding:.75em;gap:.65em}
+ .river-book header strong{font-size:1.24em;letter-spacing:.06em}
+ .river-book header span{font-size:.88em}
+ .river-book nav button{font-size:1em;padding:.75em 0}
+ .river-book header span{font-size:.94em;text-wrap:balance}
+ .rw-name small{display:block;margin:.25em 0 0}
+ .rw-grid{grid-template-columns:1fr 1fr;gap:.48em}
+ .rw-paper button.rw-entry{padding:.6em .45em}
+ .rw-entry small{font-size:.94em}
+ .rw-event{display:block}
+ .rw-event time{display:block;font-size:.94em}
+ .rw-paper button:not(.rw-event,.rw-link){padding:.5em .64em}
+}
+@media(max-aspect-ratio:3/5){
+ .rw-town{display:block;position:absolute;inset:calc(15% + 109cqw) 5% 3%;font-size:max(14px,3.7cqw);overflow:auto}
+ .rw-town h3{color:var(--ink);margin:0 0 .45em;letter-spacing:.18em}
+ .rw-town button{display:block;width:100%;border-top:1px solid var(--hair);padding:.65em 0;text-align:left;line-height:1.5}
+ .rw-town b{margin-right:1em;color:var(--red)}
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){
+ .river-dock{display:flex;inset:auto 1% 1%;gap:.8cqw}
+ .river-dock button{font-size:max(14px,2.6cqw);padding:.5em}
+}
+
+.river-book h3+*{margin-top:0}
+.river-book header .round{font-family:var(--kai)}
+@media(max-aspect-ratio:1/1){.river-book nav{padding:0 .4em}}

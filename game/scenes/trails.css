@@ -1,0 +1,37 @@
+.trail-land,.trail-land>div,.trail-land>div:first-child:before,.trail-land>div:first-child:after,.trail-ink{
+ position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated
+}
+.trail-land>div{background-size:100% 100%;filter:saturate(.74)}
+.trail-land>div:first-child:before,.trail-land>div:first-child:after{
+ content:"";background:inherit;pointer-events:none;filter:brightness(.85)
+}
+.trail-land>div.wide:before{transform:translateY(-100%) scaleY(-1)}
+.trail-land>div.wide:after{transform:translateY(100%) scaleY(-1)}
+.trail-land>div.tall:before{transform:translateX(-100%) scaleX(-1)}
+.trail-land>div.tall:after{transform:translateX(100%) scaleX(-1)}
+.trail-ink{pointer-events:none}
+.trail-borders{position:absolute;inset:0;pointer-events:none}
+.roam .roam-world .roam-land,.roam .trail-land>div,.roam .trail-borders canvas{filter:contrast(1.03) brightness(1.03)}
+.trail-borders canvas,.trail-borders i{position:absolute;image-rendering:pixelated}
+.trail-borders i{background:url(../assets/scene/banks.png) no-repeat;background-size:300% 300%;mask-image:linear-gradient(#000 77%,transparent 91%)}
+.trail-meet{position:absolute;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;padding:.2em .5em;color:var(--paper);background:#23292ad9;}
+.trail-meet:hover{color:#fff8ea;background:var(--red)}
+.roam .roam-labels button[data-gate]:empty{background:none;border:0;box-shadow:none;width:7cqw;height:6cqw;min-width:40px;min-height:36px}
+.roam .roam-labels button[data-door],.roam .roam-labels button.roam-memory{
+ background:#23292ab8;box-shadow:none;border:0;padding:.1em .3em;font-size:clamp(16px,1.6cqw,28px);color:var(--paper)
+}
+.roam .roam-labels button[data-door]:hover{color:#fff8ea;background:var(--red)}
+.roam .roam-labels button[data-gate]:not(:empty){background:#23292ad9;border:none;box-shadow:none}
+.roam:not([data-trail=""])~.task span,.roam[data-stride=yes]~.task span{display:none}
+.roam:not([data-trail=""])~.task b,.roam[data-stride=yes]~.task b{border:none;padding-right:0;margin:0}
+.roam:has(.roam-talk:not([hidden])) .trail-meet{display:none}
+.roam-world:after{inset:-200%}
+.roam[data-stride=yes] .roam-labels .roam-item.roam-main,.roam[data-stride=yes] .roam-labels .offscreen{visibility:hidden}
+.roam~.task span{display:none}
+.roam~.task b{border:none;padding-right:0;margin:0}
+.dock-map.roaming .dock-place{display:none}
+
+/* 路图前两块去处标记保持可点，行人从其后经过。 */
+.panorama .district-chart:not(:has(canvas))>button:is(:nth-of-type(2),:nth-of-type(3)){z-index:2;border-color:var(--ink)}
+.panorama .district-chart:not(:has(canvas))>button:focus-visible{z-index:3}
+.panorama .district-chart:not(:has(canvas))~.chart-back{z-index:4}

@@ -1,0 +1,87 @@
+/* 新的一局：难度、人物、继承 */
+#choose-life.newgame,.newgame{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1b2224 url(../assets/scene/stage/dock.png) center/cover;color:#f3ead6;font-family:var(--kai);image-rendering:pixelated;overflow:auto}
+.newgame::backdrop{background:#1b2224}
+.newgame:before{content:"";position:fixed;inset:0;background:#11181bb0}
+.newgame section{position:relative;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,34px);padding:4vh 4vw}
+.newgame h1{position:static;clip-path:none;width:auto;height:auto;margin:0;font-size:clamp(26px,4.4vh,54px);letter-spacing:.2em;text-indent:.2em}
+.newgame button{color:inherit;font:inherit;text-align:left}
+.newgame button:focus-visible{outline:2px solid #e6c98a;outline-offset:3px}
+.ng-modes{display:grid;gap:10px;width:min(680px,92vw);font-size:clamp(16px,2.4vh,26px)}
+.newgame h2{font-size:1.15em;margin:.9em 0 .5em;font-weight:500;letter-spacing:.2em}
+.ng-modes button{display:flex;align-items:baseline;gap:1.4em;padding:.62em 1.1em;background:#0c1113b8;border-left:4px solid transparent}
+.ng-modes b{letter-spacing:.2em;flex:none}.ng-modes span{font-size:.8em;color:#cfc4ab}.ng-modes i{margin-left:auto;font-style:normal;font-size:.75em;color:#e6c98a}
+.newgame .on{border-color:#c5412c!important;background:#3a1d19e6}
+.newgame button:not(:disabled):hover{background:#4a231de6;color:#fff}
+.newgame button:disabled{opacity:.5}
+.ng-heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:min(1080px,92vw);font-size:clamp(14px,2.1vh,24px)}
+.ng-heroes button{display:grid;grid-template-columns:1fr auto;gap:.3em .8em;padding:0 0 1em;background:#0c1113c9;border-bottom:4px solid transparent}
+.ng-heroes img{grid-column:1/-1;width:100%;height:min(46vh,480px);object-fit:cover;object-position:50% 0;background:radial-gradient(circle at 50% 38%,#8d9a94,#3a484a 75%)}
+.ng-heroes :is(b,span,small){padding-left:1em}.ng-heroes b{font-size:1.35em;margin-top:.4em}
+.ng-heroes em{font-style:normal;align-self:end;margin-right:1em;color:#e6c98a;font-size:1.2em}
+.ng-heroes :is(span,small){grid-column:1/-1;padding-right:1em}.ng-heroes small{color:#e6c98a;font-size:.86em}
+.ng-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;width:min(1080px,92vw);max-height:52vh;overflow:auto;font-size:clamp(14px,2vh,21px)}
+.ng-goods button{display:grid;grid-template-columns:auto 1fr auto;gap:.1em .8em;align-items:baseline;padding:.6em .9em;background:#0c1113b8;border-left:4px solid transparent}
+.ng-goods em{font-style:normal;color:#b9ad92;font-size:.8em}.ng-goods span{grid-column:2;font-size:.82em;color:#cfc4ab}.ng-goods i{grid-row:1;grid-column:3;font-style:normal;color:#e6c98a}
+.ng-bank,.ng-note{margin:0;font-size:clamp(14px,2.1vh,22px);color:#cfc4ab}.ng-bank b{color:#e6c98a;font-size:1.3em}.ng-bank small{font-size:.8em}
+.newgame footer{display:flex;gap:18px;font-size:clamp(17px,2.6vh,28px)}
+.newgame footer button{padding:.5em 1.8em;border:1px solid #cfc4ab66;letter-spacing:.12em}
+.newgame .ng-go{background:#a5301f;border-color:#a5301f}
+.lg-score{border-collapse:collapse;min-width:16em;font-size:clamp(15px,2.2vh,23px)}.lg-score td{padding:.3em .4em;border-bottom:1px solid #8c816955}.lg-score td:last-child{text-align:right;font-family:var(--song)}.lg-sum td{font-weight:bold;font-size:1.25em}
+@media(max-aspect-ratio:1/1){.ng-heroes{grid-template-columns:1fr;gap:10px}.ng-heroes button{grid-template-columns:112px 1fr auto;padding:0;border-bottom:0;border-left:4px solid transparent;align-content:center}.ng-heroes img{grid-column:1;grid-row:1/5;width:112px;height:124px}.ng-heroes :is(span,small){grid-column:2/-1}.ng-modes span{font-size:.72em}}
+
+/* 剧情舞台：说话的人站在场景里 */
+.sg-stage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;pointer-events:none}
+.sg-skip{position:absolute;right:3%;top:4%;background:#ebe3d1;border:1px solid var(--ink);color:var(--ink);padding:.3em .9em}
+
+:is(.sg-scene,.sg-talk) .sg-dialog{left:4%;right:4%;bottom:4%;min-height:25%;height:auto;padding:1.4em 2.4em 1.2em 380px;align-items:stretch}
+:is(.sg-scene,.sg-talk) .sg-narr{padding-left:2.4em}
+.sg-bust{position:absolute;left:14px;bottom:0;width:352px;height:440px;filter:drop-shadow(0 4px 10px #0007);pointer-events:none}
+:is(.sg-scene,.sg-talk) .sg-words{display:flex;flex-direction:column}
+:is(.sg-scene,.sg-talk) .sg-foot{margin-top:auto}
+.sg-scene .sg-choices{position:absolute;right:0;bottom:calc(100% + 14px);width:min(46%,30em);margin:0;font-size:1.08em}
+.sg-scene .sg-choices button{background:#ebe3d1f2;border:1px solid var(--ink);padding:.6em 1em}
+@media(min-width:1700px) and (min-height:900px){.sg-bust{width:528px;height:660px}:is(.sg-scene,.sg-talk) .sg-dialog{padding-left:560px}}
+@media(max-height:560px) and (orientation:landscape){.sg-bust{width:176px;height:220px}:is(.sg-scene,.sg-talk) .sg-dialog{padding-left:200px}}
+@media(max-aspect-ratio:1/1){:is(.sg-scene,.sg-talk) .sg-dialog{padding:1.1em 1.2em;min-height:24%}.sg-bust{left:0;bottom:100%;width:176px;height:220px}.sg-scene .sg-choices{position:static;width:auto;margin-top:.8em;font-size:1em}}
+.ch-back{z-index:0}
+.ch-back~.dialog{left:4%;right:4%;bottom:4%;min-height:25%;align-items:stretch}
+.ch-back~.dialog .words{display:flex;flex-direction:column}
+.ch-back~.dialog .foot{margin-top:auto}
+.ch-back~.choices{left:auto;right:4%;width:min(46%,34em);height:auto;top:auto;bottom:calc(29% + 14px);align-items:stretch;gap:8px}
+.ch-back~.choices button{width:auto;min-width:0;text-align:left;padding:.6em 1em .6em 2.6em}
+@media(max-aspect-ratio:1/1){.ch-back~.choices{left:4%;width:auto;bottom:auto;top:12%}}
+.ch-back~.sg-skip{top:13%;right:2%;z-index:3}
+@media(min-aspect-ratio:1/1){:is(.sg-scene,.sg-talk) .sg-dialog.sg-narr{padding-left:2.4em}}
+
+/* 转场的幕 */
+.sg-veil{position:fixed;inset:0;z-index:9000;background:#07080b;opacity:0;transition:opacity .72s ease-in-out;display:grid;place-content:center;color:#e9dfc8;font-size:clamp(20px,3.1vmin,34px);letter-spacing:.2em}
+.sg-veil.on{opacity:1;transition-duration:.45s}
+.sg-veil[hidden]{display:none}
+.sg-veil p{margin:0;animation:sg-rise .7s both;transition:opacity .38s}
+.sg-veil p.off{opacity:0}
+
+/* 旁白不落在纸上：字浮在画面里，底下只压一层暗 */
+:is(.sg-scene,.sg-talk) .sg-dialog.sg-narr{left:0;right:0;bottom:0;min-height:34%;padding:5em 12% 2.2em;background:linear-gradient(#07080b00,#07080bb8 45%,#07080be8);border:0;box-shadow:none;color:#f1e8d4;text-align:center;align-items:end;pointer-events:none}
+.sg-narr .line{font-size:clamp(20px,3vmin,34px)!important;letter-spacing:.06em;line-height:1.8;text-shadow:0 1px 3px #000}
+.sg-narr :is(button,.sg-choices){pointer-events:auto}
+.sg-narr .sg-choices{color:var(--ink);text-align:left;text-shadow:none}   /* 旁白是黑底浅字，选项是浅底，字得深回来 */
+.sg-narr .sg-foot{justify-content:center;margin-top:1em!important}
+.sg-narr .sg-foot button{background:none;border:0;color:#cfc3a6;font-size:.9em}
+.sg-card.sg-black{background:#07080b}
+.sg-lines p{animation:none;-webkit-mask:linear-gradient(90deg,#000 45%,#0000 55%) 100% 0/230% 100%;mask:linear-gradient(90deg,#000 45%,#0000 55%) 100% 0/230% 100%;animation:sg-ink 1.9s ease-out both}
+@keyframes sg-ink{from{mask-position:100% 0;-webkit-mask-position:100% 0}to{mask-position:0 0;-webkit-mask-position:0 0}}
+.sg-lines p:not(:last-child){opacity:.62;transition:opacity 1.2s}
+
+.sg-dialog.sg-mute{visibility:hidden}
+
+.sg-bust[src*="-face.png"]{object-fit:contain;object-position:50% 100%;image-rendering:pixelated;width:264px;left:58px}
+@media(max-height:560px) and (orientation:landscape){.sg-bust[src*="-face.png"]{width:150px;left:26px}}
+
+/* 话没说完、动作没演完：先不给「继续」，说完了才亮出来 */
+:is(.sg-scene,.sg-card) :is(.sg-foot button:not(.sg-hand),small){transition:opacity .25s}
+.sg-playing :is(.sg-foot button:not(.sg-hand),.sg-lines~small){opacity:0;pointer-events:none}
+/* 长按 C 跳一段：平时淡淡一块小牌子，按住时红条走满就跳 */
+.sg-hold{position:absolute;left:3%;top:84px;z-index:4;overflow:hidden;padding:.35em .9em;background:#14161ab0;color:#e3d7bb;font-size:14px;line-height:1.4;letter-spacing:.04em;cursor:pointer;user-select:none;touch-action:none}
+.sg-hold i{position:absolute;inset:0;background:#a5301f;transform:scaleX(0);transform-origin:left;z-index:-1}
+.sg-hold.on i{transform:none;transition:transform .65s linear}
+.sg-scene:has(.sg-choices) .sg-hold,.sg-scene:has(.sg-hands:not([hidden])) .sg-hold{display:none}
